@@ -31,10 +31,10 @@ pipeline {
         }
 
         stage('Docker Build + Scan') {
-            steps {
-                sh '''
+  	    steps {
+      		sh '''
                 docker build -t mon_app:latest .
-                trivy image --severity HIGH,CRITICAL --exit-code 0 mon_app:latest
+                trivy image --skip-db-update --skip-java-db-update --severity HIGH,CRITICAL --exit-code 0 mon_app:latest
                 '''
             }
         }
